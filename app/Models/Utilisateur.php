@@ -27,4 +27,17 @@ class Utilisateur extends Model
     {
         return $this->hasOne(Classe::class, 'enseignant_id');
     }
+
+    // Messages reçus par cet utilisateur
+public function messages()
+{
+    return $this->hasMany(Message::class, 'destinataire_id');
+}
+
+// Nombre de messages non lus
+public function messagesNonLus()
+{
+    return $this->messages()->whereNull('lu_le')->count();
+}
+
 }

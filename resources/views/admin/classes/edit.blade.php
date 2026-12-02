@@ -33,7 +33,7 @@
                     <select name="niveau" required
                         style="width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none;">
                         <option value="">-- Choisir un niveau --</option>
-                        @foreach(['Maternelle 1','Maternelle 2','Maternelle 3','CP','CE1','CE2','CM1','CM2'] as $n)
+                        @foreach(['Maternelle 1','Maternelle 2','CI','CP','CE1','CE2','CM1','CM2'] as $n)
                             <option value="{{ $n }}" {{ old('niveau', $classe->niveau) === $n ? 'selected' : '' }}>{{ $n }}</option>
                         @endforeach
                     </select>

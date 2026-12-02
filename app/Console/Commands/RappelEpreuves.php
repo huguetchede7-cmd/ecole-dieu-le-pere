@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EpreuvesManquantesMail;
 use App\Models\Examen;
+use App\Models\Message;
 use App\Models\Utilisateur;
 
 class RappelEpreuves extends Command
@@ -50,6 +51,23 @@ foreach ($enseignants as $enseignant) {
     }
 
     Mail::to($enseignant->email)->send(new EpreuvesManquantesMail($enseignant, $alertes));
+
+    // Message dans l'appli (messagerie interne)
+    $lignes = [];
+    foreach ($alertes as $alerte) {
+        $lignes[] = $alerte['examen']->titre . ' (composition le ' . $alerte['examen']->date_debut->format('d/m/Y') . ')';
+        foreach ($alerte['manquantes'] as $m) {
+            $lignes[] = '- ' . $m['matiere']->nom . ' (' . $m['niveau'] . ')';
+        }
+        $lignes[] = '';
+    }
+
+    Message::create([
+        'expediteur_id'   => null,
+        'destinataire_id' => $enseignant->id,
+        'sujet'           => 'Rappel : dépôt des épreuves',
+        'contenu'         => "Épreuves pas encore déposées :\n\n" . implode("\n", $lignes) . "\nMerci de les déposer depuis la page « Mes épreuves ».",
+    ]);
     $envoyes++;
 }
 

@@ -18,6 +18,7 @@ use App\Http\Controllers\LivretCaisseController;
 use App\Http\Controllers\ParametreController;
 use App\Http\Controllers\DashboardController;
 
+
 // Page d'accueil → redirige vers login
 Route::get('/', function () {
     return redirect('/login');
@@ -35,6 +36,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // --- Tableau de bord : admin, directeur, comptable ---
     Route::middleware('auth.role:admin,directeur,comptable,secretaire,enseignant')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('messages.index');
+    Route::get('messages/{message}', [\App\Http\Controllers\MessageController::class, 'show'])->name('messages.show');
     });
 
     // --- Inscriptions et élèves : admin, directeur, secrétaire ---
@@ -136,5 +139,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('parametres', [ParametreController::class, 'index'])->name('parametres.index');
         Route::put('parametres', [ParametreController::class, 'update'])->name('parametres.update');
         Route::resource('utilisateurs', UtilisateurController::class);
+        Route::get('/admin/livret-caisse', [App\Http\Controllers\LivretCaisseController::class, 'index'])->middleware('auth.role:admin');
     });
 });

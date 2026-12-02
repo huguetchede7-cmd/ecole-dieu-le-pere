@@ -7,6 +7,14 @@
 
 @if($peut('admin', 'directeur', 'comptable', 'secretaire', 'enseignant'))
 <a href="/admin/dashboard" class="menu-item {{ request()->is('admin/dashboard') ? 'active' : '' }}"><span>📊</span> Tableau de bord</a>
+@php
+    $nbNonLus = \App\Models\Message::where('destinataire_id', session('utilisateur_id'))->whereNull('lu_le')->count();
+@endphp
+<a href="/admin/messages" class="menu-item {{ request()->is('admin/messages*') ? 'active' : '' }}"><span>✉️</span> Messages
+    @if($nbNonLus > 0)
+        <span style="background:#ea4335; color:white; border-radius:10px; padding:2px 8px; font-size:11px; font-weight:700; margin-left:6px;">{{ $nbNonLus }}</span>
+    @endif
+</a>
 @endif
 
 @if($peut('admin', 'directeur', 'secretaire'))
