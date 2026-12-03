@@ -27,6 +27,11 @@
     Classe : <strong>{{ $classe->nom }}</strong>{{ $classe->niveau ? ' (' . $classe->niveau . ')' : '' }}
 </p>
 
+<div style="background:#e8f0fe; border-radius:10px; padding:14px 18px; margin-bottom:20px; font-size:14px; color:#333;">
+    📄 Pour composer votre épreuve, utilisez le modèle officiel de l'école (en-tête, filigrane et pied de page déjà en place) :
+    <a href="{{ asset('modeles/modele-epreuve.docx') }}" download style="color:#1a73e8; font-weight:600; text-decoration:none; margin-left:6px;">Télécharger le modèle Word</a>
+</div>
+
 @if($autresClasses->count() > 0)
 <div style="background:#e8f0fe; color:#1a4fa3; padding:10px 16px; border-radius:8px; margin-bottom:20px; font-size:13px;">
     ℹ️ L'épreuve est <strong>commune</strong> à tout le niveau {{ $classe->niveau }} :
