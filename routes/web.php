@@ -28,6 +28,9 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+// Conditions d'utilisation : à accepter avant d'utiliser l'appli
+Route::get('/conditions', [\App\Http\Controllers\ConditionsController::class, 'show'])->name('conditions');
+Route::post('/conditions', [\App\Http\Controllers\ConditionsController::class, 'accepter'])->name('conditions.accepter');
 
 // ==================== ESPACE DE GESTION (par rôle) ====================
 // Chaque groupe indique quels rôles peuvent y accéder.

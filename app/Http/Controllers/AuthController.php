@@ -37,8 +37,8 @@ class AuthController extends Controller
         session([
             'utilisateur_id'   => $utilisateur->id,
             'utilisateur_nom'  => $utilisateur->nom,
-            'utilisateur_role' => $utilisateur->role
-        ]);
+            'utilisateur_role' => $utilisateur->role,
+            'conditions_acceptees' => $utilisateur->conditions_acceptees_le !== null        ]);
 
         // Redirection selon le rôle : chacun arrive sur sa première page
         return redirect('/admin/dashboard');

@@ -14,6 +14,11 @@ class CheckRole
             return redirect('/login');
         }
 
+                // Tant que les conditions d'utilisation ne sont pas acceptées, on renvoie vers la page des conditions
+        if (!session('conditions_acceptees')) {
+            return redirect('/conditions');
+        }
+
         if (!in_array(session('utilisateur_role'), $roles, true)) {
             return abort(403, 'Accès non autorisé.');
         }

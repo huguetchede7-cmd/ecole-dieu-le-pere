@@ -16,7 +16,8 @@ class Utilisateur extends Model
         'mot_de_passe',
         'role',
         'statut',
-        'telephone'
+        'telephone',
+        'conditions_acceptees_le'
     ];
 
     protected $hidden = [
