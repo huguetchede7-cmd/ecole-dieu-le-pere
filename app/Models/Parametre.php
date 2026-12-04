@@ -59,4 +59,19 @@ class Parametre extends Model
 
         return $debut . '-' . ($debut + 1);
     }
+
+        // Dates de début et de fin des trimestres d'une année scolaire (réglables dans Paramètres)
+    public static function trimestres(string $annee): array
+    {
+        $liste = [];
+
+        foreach ([1 => '1er trimestre', 2 => '2eme trimestre', 3 => '3eme trimestre'] as $n => $nom) {
+            $liste[$nom] = [
+                'debut' => static::valeur("trimestre_{$annee}_{$n}_debut") ?: null,
+                'fin'   => static::valeur("trimestre_{$annee}_{$n}_fin") ?: null,
+            ];
+        }
+
+        return $liste;
+    }
 }

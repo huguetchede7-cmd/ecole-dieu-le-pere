@@ -79,6 +79,27 @@
     </select>
 </div>
 
+<div style="background: white; border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;">
+    <h3 style="margin: 0 0 4px; font-size: 16px;">🗓️ Trimestres de l'année {{ $anneeCourante }}</h3>
+    <p style="margin: 0 0 20px; font-size: 13px; color: #666;">Ces dates servent à ranger les absences dans le bon trimestre sur le bulletin.</p>
+
+    @foreach([1 => '1er trimestre', 2 => '2eme trimestre', 3 => '3eme trimestre'] as $n => $nom)
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 14px;">
+        <div style="width: 130px; font-size: 14px; font-weight: 600; color: #333;">{{ $nom }}</div>
+        <div>
+            <label style="font-size: 12px; color: #666;">Début</label><br>
+            <input type="date" name="trimestre_{{ $n }}_debut" value="{{ old('trimestre_' . $n . '_debut', $trimestres[$nom]['debut']) }}"
+                style="padding: 9px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;">
+        </div>
+        <div>
+            <label style="font-size: 12px; color: #666;">Fin</label><br>
+            <input type="date" name="trimestre_{{ $n }}_fin" value="{{ old('trimestre_' . $n . '_fin', $trimestres[$nom]['fin']) }}"
+                style="padding: 9px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;">
+        </div>
+    </div>
+    @endforeach
+</div>
+
 <button type="submit"
     style="padding: 12px 28px; border: none; background: #e8a317; color: white; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 28px;">
     Enregistrer les paramètres
