@@ -102,3 +102,5 @@
 @endif
 </details>
 @endif
+
+<a href="/conditions" class="menu-item {{ request()->is('conditions') ? 'active' : '' }}"><span>📜</span> Conditions d'utilisation</a>
