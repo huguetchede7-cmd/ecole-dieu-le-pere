@@ -74,6 +74,46 @@
             margin-right: 10px;
         }
 
+                details.menu-groupe {
+            margin: 2px 0;
+        }
+
+        details.menu-groupe > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        details.menu-groupe > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.menu-groupe > summary:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        details.menu-groupe > summary::after {
+            content: '▸';
+            opacity: 0.7;
+            transition: transform 0.2s;
+        }
+
+        details.menu-groupe[open] > summary::after {
+            transform: rotate(90deg);
+        }
+
+        details.menu-groupe .menu-item {
+            padding-left: 38px;
+            font-size: 13.5px;
+        }
+
         .sidebar-footer {
             padding: 16px 20px;
             border-top: 1px solid rgba(255,255,255,0.2);

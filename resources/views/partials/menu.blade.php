@@ -25,20 +25,22 @@
 
 
 @if($peut('admin', 'directeur'))
-<div class="menu-label">Administrative</div>
+<details class="menu-groupe" {{ request()->is('admin/classes*', 'admin/matieres*', 'admin/utilisateurs*') ? 'open' : '' }}>
+<summary>🏛️ Administrative</summary>
 
 <a href="/admin/classes" class="menu-item {{ request()->is('admin/classes*') ? 'active' : '' }}"><span>🏫</span> Classes</a>
 
 <a href="/admin/matieres" class="menu-item {{ request()->is('admin/matieres*') ? 'active' : '' }}"><span>📚</span> Matières</a>
-@endif
-
 @if($peut('admin'))
 <a href="/admin/utilisateurs" class="menu-item {{ request()->is('admin/utilisateurs*') ? 'active' : '' }}"><span>👥</span> Enseignants</a>
+@endif
+</details>
 @endif
 
 
 @if($peut('admin', 'directeur', 'comptable'))
-<div class="menu-label">Finances</div>
+<details class="menu-groupe" {{ request()->is('admin/types-frais*', 'admin/paiements*', 'admin/recus*', 'admin/echeances*', 'admin/suivi-paiements*', 'admin/livret-caisse*') ? 'open' : '' }}>
+<summary>💰 Finances</summary>
 
 <a href="/admin/types-frais" class="menu-item {{ request()->is('admin/types-frais*') ? 'active' : '' }}"><span>💵</span> Types de frais</a>
 
@@ -55,10 +57,12 @@
 @endif
 
 <a href="/admin/livret-caisse" class="menu-item {{ request()->is('admin/livret-caisse*') ? 'active' : '' }}"><span>📒</span> Livret de caisse</a>
+</details>
 @endif
 
 @if($peut('admin', 'directeur', 'secretaire', 'enseignant'))
-<div class="menu-label">Scolarité</div>
+<details class="menu-groupe" {{ request()->is('admin/absences*', 'admin/notes*', 'admin/examens*', 'admin/epreuves*', 'admin/suivi-epreuves*', 'admin/journal-epreuves*') ? 'open' : '' }}>
+<summary>🎓 Scolarité</summary>
 
 <a href="/admin/absences" class="menu-item {{ request()->is('admin/absences*') ? 'active' : '' }}"><span>📅</span> Absences</a>
 
@@ -85,15 +89,16 @@
 <a href="/admin/journal-epreuves" class="menu-item {{ request()->is('admin/journal-epreuves*') ? 'active' : '' }}"><span>🕵️</span> Journal des épreuves</a>
 @endif
 
+</details>
 @endif
 
 
 @if($peut('admin', 'directeur', 'secretaire'))
-<div class="menu-label">Secrétariat</div>
-
+<details class="menu-groupe" {{ request()->is('admin/plaintes*', 'admin/parametres*') ? 'open' : '' }}>
+<summary>🗂️ Secrétariat</summary>
 <a href="/admin/plaintes" class="menu-item {{ request()->is('admin/plaintes*') ? 'active' : '' }}"><span>📋</span> Plaintes</a>
-@endif
-
 @if($peut('admin'))
 <a href="/admin/parametres" class="menu-item {{ request()->is('admin/parametres*') ? 'active' : '' }}"><span>⚙️</span> Paramètres</a>
+@endif
+</details>
 @endif
