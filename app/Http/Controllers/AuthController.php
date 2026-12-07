@@ -22,6 +22,13 @@ class AuthController extends Controller
             'mot_de_passe' => 'required'
         ]);
 
+                // Les cookies techniques doivent avoir été acceptés (champ envoyé par la page de connexion)
+        if (!$request->input('cookies_ok')) {
+            return back()
+                ->withErrors(['email' => 'Vous devez accepter les cookies techniques pour vous connecter.'])
+                ->withInput($request->only('email'));
+        }
+
         $utilisateur = Utilisateur::where('email', $request->email)
                                   ->where('statut', 'actif')
                                   ->first();
