@@ -136,6 +136,13 @@
     </select>
 </div>
 
+<div style="margin-bottom: 24px; background: #e8f0fe; border-radius: 10px; padding: 14px 18px;">
+    <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #333; cursor: pointer;">
+        <input type="checkbox" name="autorisation_parentale" value="1" required style="margin-top: 3px;">
+        <span>J'atteste avoir recueilli l'autorisation du parent ou tuteur pour enregistrer et traiter les donn&#233;es de cet &#233;l&#232;ve, comme l'explique la <a href="/politique-confidentialite" target="_blank" style="color:#1a73e8;">politique de confidentialit&#233;</a>.</span>
+    </label>
+</div>
+
 <div style="display: flex; gap: 12px;">
     <button type="submit"
         style="background: #1a73e8; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">

@@ -88,7 +88,8 @@ public function detailsEleve($id)
             'annee_scolaire' => 'required|string',
             'date_inscription' => 'required|date',
             'statut' => 'required|in:actif,inactif',
-        ]);
+            'autorisation_parentale' => 'accepted',
+          ]);
 
         if ($request->mode === 'reinscription') {
             $eleve = Eleve::findOrFail($request->eleve_id);
@@ -117,6 +118,7 @@ public function detailsEleve($id)
             'annee_scolaire' => $request->annee_scolaire,
             'date_inscription' => $request->date_inscription,
             'statut' => $request->statut,
+            'autorisation_parentale_le' => now(),
         ]);
 
         return redirect()->route('admin.inscriptions.index')

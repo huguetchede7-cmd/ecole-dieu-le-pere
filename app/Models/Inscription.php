@@ -14,7 +14,8 @@ class Inscription extends Model
         'annee_scolaire',
         'date_inscription',
         'statut',
-        'decision'
+        'decision',
+        'autorisation_parentale_le'
     ];
 
     public function eleve()
