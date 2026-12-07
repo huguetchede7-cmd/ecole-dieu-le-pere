@@ -31,6 +31,9 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 // Conditions d'utilisation : à accepter avant d'utiliser l'appli
 Route::get('/conditions', [\App\Http\Controllers\ConditionsController::class, 'show'])->name('conditions');
 Route::post('/conditions', [\App\Http\Controllers\ConditionsController::class, 'accepter'])->name('conditions.accepter');
+// Pages légales : visibles par tout le monde, sans connexion
+Route::view('/mentions-legales', 'mentions-legales')->name('mentions-legales');
+Route::view('/politique-confidentialite', 'politique-confidentialite')->name('politique-confidentialite');
 
 // ==================== ESPACE DE GESTION (par rôle) ====================
 // Chaque groupe indique quels rôles peuvent y accéder.

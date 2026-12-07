@@ -75,6 +75,30 @@
         <div class="footer">
             © {{ date('Y') }} École Dieu le Père — Tous droits réservés
         </div>
+                <div class="footer" style="margin-top:8px;">
+            <a href="/mentions-legales" style="color:#888; text-decoration:none;">Mentions légales</a>
+            &nbsp;·&nbsp;
+            <a href="/politique-confidentialite" style="color:#888; text-decoration:none;">Politique de confidentialité</a>
+        </div>
     </div>
+    <div id="bandeau-cookies" style="display:none; position:fixed; left:0; right:0; bottom:0; background:white; box-shadow:0 -2px 12px rgba(0,0,0,0.15); padding:14px 20px; font-size:13px; color:#333; z-index:1000;">
+    <div style="max-width:760px; margin:0 auto; display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <span>Ce site utilise uniquement des cookies techniques, n&#233;cessaires &#224; la connexion et &#224; la s&#233;curit&#233;. Aucun cookie publicitaire ni de suivi. <a href="/politique-confidentialite" style="color:#1a73e8;">En savoir plus</a></span>
+        <button type="button" id="bandeau-cookies-ok" style="padding:8px 18px; border:none; background:#1a73e8; color:white; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">J'ai compris</button>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var bandeau = document.getElementById('bandeau-cookies');
+        var vu = false;
+        try { vu = localStorage.getItem('cookies_info_vu') === '1'; } catch (e) {}
+        if (!vu) { bandeau.style.display = 'block'; }
+        document.getElementById('bandeau-cookies-ok').addEventListener('click', function () {
+            bandeau.style.display = 'none';
+            try { localStorage.setItem('cookies_info_vu', '1'); } catch (e) {}
+        });
+    })();
+</script>
 </body>
 </html>
