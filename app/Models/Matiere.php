@@ -9,9 +9,12 @@ class Matiere extends Model
     protected $table = 'matieres';
 
     protected $fillable = [
-        'nom',
-        'niveau'
-    ];
+    'nom',
+    'niveau',
+    'champ',
+    'ordre',
+    'note_minimale',
+];
 
     public function classes()
     {

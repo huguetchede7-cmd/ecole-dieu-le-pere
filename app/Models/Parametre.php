@@ -18,6 +18,7 @@ class Parametre extends Model
         'ecole_telephone' => '23767777',
         'ecole_bp' => '08 Parakou',
         'ecole_email' => 'dieulepere@yahoo.fr',
+        'seuil_reussite' => '10',
     ];
 
     public static function valeur(string $cle)
@@ -59,6 +60,11 @@ class Parametre extends Model
 
         return $debut . '-' . ($debut + 1);
     }
+
+    public static function seuilReussite(): float
+{
+    return (float) static::valeur('seuil_reussite');
+}
 
         // Dates de début et de fin des trimestres d'une année scolaire (réglables dans Paramètres)
     public static function trimestres(string $annee): array

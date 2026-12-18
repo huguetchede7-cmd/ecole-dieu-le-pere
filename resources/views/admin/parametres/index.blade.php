@@ -100,6 +100,12 @@
     @endforeach
 </div>
 
+<h3 style="margin: 0 0 4px; font-size: 16px;">🎯 Seuil de réussite</h3>
+<label style="display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 6px;">Seuil de réussite (sur 20)</label>
+<input type="number" name="seuil_reussite" step="0.01" min="0" max="20"
+       value="{{ old('seuil_reussite', $seuil) }}" required
+            style="width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
+
 <button type="submit"
     style="padding: 12px 28px; border: none; background: #e8a317; color: white; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 28px;">
     Enregistrer les paramètres

@@ -8,16 +8,19 @@ class Note extends Model
 {
     protected $table = 'notes';
 
-    protected $fillable = [
-        'eleve_id',
-        'matiere_id',
-        'enseignant_id',
-        'note',
-        'note_max',
-        'periode',
-        'annee_scolaire',
-        'observation',
-    ];
+   protected $fillable = [
+    'eleve_id',
+    'matiere_id',
+    'enseignant_id',
+    'evaluation_id',
+    'note',
+    'note_max',
+    'partiel',
+    'bonus',
+    'periode',
+    'annee_scolaire',
+    'observation',
+];
 
     public function eleve()
     {
@@ -28,6 +31,11 @@ class Note extends Model
     {
         return $this->belongsTo(Matiere::class);
     }
+
+    public function evaluation()
+{
+    return $this->belongsTo(Evaluation::class);
+}
 
     public function enseignant()
     {

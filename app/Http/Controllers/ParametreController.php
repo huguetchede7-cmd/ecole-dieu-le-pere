@@ -19,7 +19,9 @@ class ParametreController extends Controller
 
         $trimestres = Parametre::trimestres($anneeCourante);
 
-        return view('admin.parametres.index', compact('ecole', 'anneeCourante', 'anneesDisponibles', 'trimestres'));
+        $seuil = Parametre::seuilReussite();
+
+return view('admin.parametres.index', compact('ecole', 'anneeCourante', 'anneesDisponibles', 'trimestres', 'seuil'));
     }
 
     public function update(Request $request)
@@ -38,6 +40,7 @@ class ParametreController extends Controller
             'trimestre_2_fin' => 'nullable|date',
             'trimestre_3_debut' => 'nullable|date',
             'trimestre_3_fin' => 'nullable|date',
+            'seuil_reussite' => 'required|numeric|min:0|max:20',
         ]);
 
         [$a, $b] = explode('-', $request->annee_scolaire_courante);
@@ -45,7 +48,7 @@ class ParametreController extends Controller
             return back()->withErrors(['annee_scolaire_courante' => "L'année scolaire doit être de la forme 2026-2027."])->withInput();
         }
 
-                // Dates des trimestres, enregistrées pour l'année scolaire choisie
+        // Dates des trimestres, enregistrées pour l'année scolaire choisie
         $annee = $request->annee_scolaire_courante;
         foreach ([1, 2, 3] as $n) {
             foreach (['debut', 'fin'] as $moment) {
@@ -58,7 +61,7 @@ class ParametreController extends Controller
 
         foreach ([
             'ecole_nom', 'ecole_ministere', 'ecole_autorisation',
-            'ecole_telephone', 'ecole_bp', 'ecole_email', 'annee_scolaire_courante',
+'ecole_telephone', 'ecole_bp', 'ecole_email', 'annee_scolaire_courante', 'seuil_reussite',
         ] as $cle) {
             Parametre::updateOrCreate(['cle' => $cle], ['valeur' => $request->input($cle)]);
         }
