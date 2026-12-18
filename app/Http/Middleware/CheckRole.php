@@ -23,9 +23,14 @@ class CheckRole
             return abort(403, 'Accès non autorisé.');
         }
 
-                // Le directeur peut consulter et modifier, mais jamais supprimer
-        if (session('utilisateur_role') === 'directeur' && $request->isMethod('DELETE')) {
-            return abort(403, 'Le directeur ne peut pas supprimer.');
+        // Le directeur est en lecture seule : il consulte, mais ne crée, ne modifie et ne supprime rien
+        if (session('utilisateur_role') === 'directeur') {
+            $nomRoute = (string) $request->route()?->getName();
+            $ecriture = !in_array($request->method(), ['GET', 'HEAD'], true);
+            $formulaire = str_ends_with($nomRoute, '.create') || str_ends_with($nomRoute, '.edit');
+            if ($ecriture || $formulaire) {
+                return abort(403, 'Le directeur est en lecture seule.');
+            }
         }
 
         return $next($request);

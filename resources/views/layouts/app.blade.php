@@ -163,9 +163,16 @@
             padding: 30px;
             flex: 1;
         }
+
+    /* Le directeur est en lecture seule : on cache les boutons d'écriture */
+    body.role-directeur a[href$="/create"],
+    body.role-directeur a[href$="/edit"],
+    body.role-directeur form:has(input[name="_method"][value="DELETE"]) {
+        display: none !important;
+    }
     </style>
 </head>
-<body>
+<body class="{{ session('utilisateur_role') === 'directeur' ? 'role-directeur' : '' }}">
 
     <!-- SIDEBAR -->
     <div class="sidebar">
