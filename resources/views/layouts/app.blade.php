@@ -167,6 +167,9 @@
     /* Le directeur est en lecture seule : on cache les boutons d'écriture */
     body.role-directeur a[href$="/create"],
     body.role-directeur a[href$="/edit"],
+    body.role-directeur form[action*="/ouvrir"],
+    body.role-directeur form[action*="/suivi-epreuves/deposer"],
+    body.role-directeur details:has(form[action*="/suivi-epreuves/deposer"]),
     body.role-directeur form:has(input[name="_method"][value="DELETE"]) {
         display: none !important;
     }
