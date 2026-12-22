@@ -28,7 +28,7 @@ class CheckRole
             $nomRoute = (string) $request->route()?->getName();
             $ecriture = !in_array($request->method(), ['GET', 'HEAD'], true);
             $formulaire = str_ends_with($nomRoute, '.create') || str_ends_with($nomRoute, '.edit');
-            $autorise = in_array($nomRoute, ['admin.notes.corrections.vu', 'admin.notes.corrections.vu-toutes'], true);
+            $autorise = in_array($nomRoute, ['admin.notes.corrections.vu', 'admin.notes.corrections.vu-toutes', 'admin.mot-de-passe.modifier'], true);
             if (($ecriture || $formulaire) && !$autorise) {
                 return abort(403, 'Le directeur est en lecture seule.');
             }

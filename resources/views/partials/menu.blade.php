@@ -104,3 +104,4 @@
 @endif
 
 <a href="/conditions" class="menu-item {{ request()->is('conditions') ? 'active' : '' }}"><span>📜</span> Conditions d'utilisation</a>
+<a href="/admin/mot-de-passe" class="menu-item {{ request()->is('admin/mot-de-passe') ? 'active' : '' }}"><span>&#128273;</span> Mon mot de passe</a>

@@ -28,9 +28,11 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
 // Conditions d'utilisation : à accepter avant d'utiliser l'appli
 Route::get('/conditions', [\App\Http\Controllers\ConditionsController::class, 'show'])->name('conditions');
 Route::post('/conditions', [\App\Http\Controllers\ConditionsController::class, 'accepter'])->name('conditions.accepter');
+
 // Pages légales : visibles par tout le monde, sans connexion
 Route::view('/mentions-legales', 'mentions-legales')->name('mentions-legales');
 Route::view('/politique-confidentialite', 'politique-confidentialite')->name('politique-confidentialite');
@@ -44,6 +46,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::get('messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('messages.index');
     Route::get('messages/{message}', [\App\Http\Controllers\MessageController::class, 'show'])->name('messages.show');
+    Route::get('mot-de-passe', [\App\Http\Controllers\MotDePasseController::class, 'afficher'])->name('mot-de-passe.afficher');
+    Route::put('mot-de-passe', [\App\Http\Controllers\MotDePasseController::class, 'modifier'])->name('mot-de-passe.modifier');
     });
 
     // --- Inscriptions et élèves : admin, directeur, secrétaire ---
